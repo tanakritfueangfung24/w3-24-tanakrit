@@ -1,40 +1,78 @@
-// 1. นำเข้า Component พื้นฐานจาก react-native และเครื่องมือจัดการเส้นทางจาก expo-router
-import { View, Text, Button, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
+import { StatusBar } from "expo-status-bar"; // ช่วยจัดการแถบสถานะด้านบน
 
-export default function App(){
+export default function App() {
+  const router = useRouter();
 
-    // 2. เรียกใช้งาน Hook ของ Router เพื่อใช้สำหรับคำสั่งเปลี่ยนหน้าจอ
-    const router = useRouter()
-    
-    return(
-        // 3. View: ทำหน้าที่เป็น Container หลัก (เปรียบเสมือนกล่องหุ้มเนื้อหาทั้งหมด)
-        <View style={styles.container}>
-            
-            {/* แสดงข้อความหัวข้อของหน้าจอ */}
-            <Text style={styles.mainTitle}>หน้าแรก</Text>
-            
-            {/* Button: ปุ่มมาตรฐานของ React Native 
-                - title: ข้อความที่จะปรากฏบนปุ่ม
-                - onPress: เมื่อกดปุ่ม จะสั่งให้ router นำทางไปยังหน้า '/square' (ไฟล์ square.js)
-            */}
-            <Button title="ไปหน้า 2" onPress={() => router.navigate('/square')} />
-            
-        </View>
-    )
+  return (
+    <View style={styles.container}>
+      {/* ปรับแต่งแถบสถานะให้ดูดี */}
+      <StatusBar style="dark" />
+
+      <View style={styles.card}>
+        <Text style={styles.welcomeText}>ยินดีต้อนรับ</Text>
+        <Text style={styles.mainTitle}>หน้าแรกของการคำนวณ</Text>
+        
+        {/* ใช้ TouchableOpacity แทน Button เพื่อความสวยงาม */}
+        <TouchableOpacity 
+          style={styles.button} 
+          onPress={() => router.navigate('/square')}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.buttonText}>ไปหน้าคำนวณพื้นที่สี่เหลี่ยม</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
 }
 
-// 4. ส่วนการกำหนดสไตล์ (CSS-in-JS)
 const styles = StyleSheet.create({
-    container:{
-        flex: 1,                 // ให้กินพื้นที่เต็มหน้าจอที่เหลืออยู่
-        backgroundColor:"white", // กำหนดพื้นหลังเป็นสีขาว
-        justifyContent: "center", // จัดวางเนื้อหาให้อยู่กึ่งกลางแนวตั้ง
-        alignItems: "center",     // จัดวางเนื้อหาให้อยู่กึ่งกลางแนวนอน
-        gap: 10                   // เว้นระยะห่างระหว่าง Component ลูก (Text กับ Button) 10 หน่วย
-    },
-    mainTitle:{
-        fontSize:20,             // ขนาดตัวอักษร 20
-        fontWeight: "600"        // ความหนาของตัวอักษรระดับปานกลาง (Semi-bold)
-    }
-})
+  container: {
+    flex: 1,
+    backgroundColor: "#f5f5f7", // สีเทาอ่อนแบบ Apple Style
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 20,
+  },
+  card: {
+    backgroundColor: "white",
+    padding: 30,
+    borderRadius: 20,
+    width: "100%",
+    alignItems: "center",
+    // ใส่เงา (Shadow) สำหรับ iOS
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    // ใส่เงาสำหรับ Android
+    elevation: 5,
+  },
+  welcomeText: {
+    fontSize: 14,
+    color: "#8e8e93",
+    marginBottom: 5,
+    textTransform: "uppercase",
+    letterSpacing: 1,
+  },
+  mainTitle: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: "#1c1c1e",
+    marginBottom: 30,
+  },
+  button: {
+    backgroundColor: "#007AFF", // สีน้ำเงิน iOS
+    paddingVertical: 14,
+    paddingHorizontal: 32,
+    borderRadius: 12,
+    width: "100%",
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+});
